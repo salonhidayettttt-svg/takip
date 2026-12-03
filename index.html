@@ -14,14 +14,14 @@
 
     <!-- Üst Başlık -->
     <header class="bg-gradient-to-r from-rose-600 to-pink-600 text-white shadow-lg">
-        <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row justify-between items-center gap-3">
+        <div class="max-w-5xl mx-auto px-4 py-5 flex flex-col sm:flex-row justify-between items-center gap-3">
             <div class="flex items-center gap-3">
                 <div class="bg-white/20 p-3 rounded-xl">
                     <i class="fa-solid fa-paintbrush text-2xl"></i>
                 </div>
                 <div>
                     <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Boya & Müşteri Takip</h1>
-                    <p class="text-rose-100 text-xs sm:text-sm">1 Aylık Boya Döngüsü ve Hatırlatma Sistemi</p>
+                    <p class="text-rose-100 text-xs sm:text-sm">1 Aylık Boya Süresi Dolum Hatırlatıcısı</p>
                 </div>
             </div>
             <div id="bugunTarih" class="bg-white/15 px-4 py-2 rounded-lg text-sm font-medium backdrop-blur-sm">
@@ -30,47 +30,25 @@
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+    <main class="max-w-5xl mx-auto px-4 py-8 space-y-8">
 
-        <!-- Hatırlatma Panelleri (1 Ay Dolanlar, 1 Hafta Kalanlar, 2 Hafta Kalanlar) -->
-        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- 1 Ayı Dolanlar / Geçenler -->
-            <div class="bg-white rounded-2xl shadow-sm border border-red-200 overflow-hidden">
-                <div class="bg-red-50 px-5 py-3.5 border-b border-red-100 flex justify-between items-center">
-                    <h2 class="font-bold text-red-700 flex items-center gap-2">
-                        <i class="fa-solid fa-bell animate-bounce"></i> 1 Ayı Dolanlar
-                    </h2>
-                    <span id="countDolan" class="bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">0</span>
+        <!-- 1 Ayı Dolanlar Hatırlatma Paneli -->
+        <section class="bg-white rounded-2xl shadow-sm border border-red-200 overflow-hidden">
+            <div class="bg-red-50 px-6 py-4 border-b border-red-100 flex justify-between items-center">
+                <div class="flex items-center gap-2.5">
+                    <span class="bg-red-600 text-white w-8 h-8 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-bell animate-bounce"></i>
+                    </span>
+                    <div>
+                        <h2 class="font-bold text-red-800 text-base sm:text-lg">1 Ayı Dolanlar (Boya Zamanı Gelenler)</h2>
+                        <p class="text-xs text-red-600">Son boyasının üzerinden tam 30 gün ve daha fazla geçen müşteriler</p>
+                    </div>
                 </div>
-                <div id="listDolan" class="p-4 space-y-3 max-h-72 overflow-y-auto">
-                    <p class="text-sm text-slate-400 text-center py-4">Kayıt kontrol ediliyor...</p>
-                </div>
+                <span id="countDolan" class="bg-red-600 text-white text-sm font-bold px-3.5 py-1 rounded-full">0 Kişi</span>
             </div>
-
-            <!-- 1 Hafta Kalanlar (23 - 29. günler) -->
-            <div class="bg-white rounded-2xl shadow-sm border border-amber-200 overflow-hidden">
-                <div class="bg-amber-50 px-5 py-3.5 border-b border-amber-100 flex justify-between items-center">
-                    <h2 class="font-bold text-amber-800 flex items-center gap-2">
-                        <i class="fa-solid fa-clock"></i> 1 Hafta Kalanlar
-                    </h2>
-                    <span id="count1Hafta" class="bg-amber-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">0</span>
-                </div>
-                <div id="list1Hafta" class="p-4 space-y-3 max-h-72 overflow-y-auto">
-                    <p class="text-sm text-slate-400 text-center py-4">Kayıt kontrol ediliyor...</p>
-                </div>
-            </div>
-
-            <!-- 2 Hafta Kalanlar (15 - 22. günler) -->
-            <div class="bg-white rounded-2xl shadow-sm border border-sky-200 overflow-hidden">
-                <div class="bg-sky-50 px-5 py-3.5 border-b border-sky-100 flex justify-between items-center">
-                    <h2 class="font-bold text-sky-800 flex items-center gap-2">
-                        <i class="fa-solid fa-calendar-check"></i> 2 Hafta Kalanlar
-                    </h2>
-                    <span id="count2Hafta" class="bg-sky-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">0</span>
-                </div>
-                <div id="list2Hafta" class="p-4 space-y-3 max-h-72 overflow-y-auto">
-                    <p class="text-sm text-slate-400 text-center py-4">Kayıt kontrol ediliyor...</p>
-                </div>
+            
+            <div id="listDolan" class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <p class="text-sm text-slate-400 text-center py-6 col-span-full">Kayıtlar kontrol ediliyor...</p>
             </div>
         </section>
 
@@ -111,7 +89,7 @@
             <div class="p-6 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
                 <div>
                     <h2 class="text-lg font-bold text-slate-800">Tüm Müşteri Kayıtları</h2>
-                    <p class="text-xs text-slate-500">Müşterilerin toplam boya sayıları ve kalan süreleri</p>
+                    <p class="text-xs text-slate-500">Müşterilerin toplam boya sayıları ve 1 aylık süre durumları</p>
                 </div>
                 <div class="relative w-full sm:w-64">
                     <i class="fa-solid fa-search absolute left-3.5 top-3 text-slate-400 text-sm"></i>
@@ -126,7 +104,7 @@
                         <tr class="bg-slate-50 text-slate-500 text-xs uppercase border-b border-slate-200">
                             <th class="py-3.5 px-6 font-semibold">Müşteri Adı Soyadı</th>
                             <th class="py-3.5 px-6 font-semibold">Son Boya Tarihi</th>
-                            <th class="py-3.5 px-6 font-semibold">1 Ay Dolmasına</th>
+                            <th class="py-3.5 px-6 font-semibold">Durum (1 Ay / 30 Gün)</th>
                             <th class="py-3.5 px-6 font-semibold text-center">Toplam Boya</th>
                             <th class="py-3.5 px-6 font-semibold text-right">Hızlı İşlem</th>
                         </tr>
@@ -156,7 +134,6 @@
             onSnapshot, query, orderBy, serverTimestamp 
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // Firebase Yapılandırması
         const firebaseConfig = {
             apiKey: "AIzaSyBVL3bvxIqoTU4IkUoMzJN_9ZDi7hRMHcE",
             authDomain: "takip-d74bd.firebaseapp.com",
@@ -172,7 +149,6 @@
 
         let tumMusteriler = [];
 
-        // Bugünün tarihini inputa varsayılan olarak ata ve başlıkta göster
         const bugunInput = document.getElementById('tarih');
         const bugunStr = new Date().toISOString().split('T')[0];
         bugunInput.value = bugunStr;
@@ -180,7 +156,6 @@
         const trTarihFormat = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' });
         document.getElementById('bugunTarih').textContent = trTarihFormat.format(new Date());
 
-        // Bildirim gösterme fonksiyonu
         function showToast(mesaj, hata = false) {
             const toast = document.getElementById('toast');
             const toastMsg = document.getElementById('toastMsg');
@@ -195,7 +170,6 @@
             }, 3500);
         }
 
-        // İki tarih arasındaki gün farkını hesapla (Bugün - Son Boya Tarihi)
         function gunFarkiHesapla(sonBoyaTarihiStr) {
             const bugun = new Date();
             bugun.setHours(0, 0, 0, 0);
@@ -208,18 +182,15 @@
             return Math.floor(farkMs / (1000 * 60 * 60 * 24));
         }
 
-        // Tarihi okunabilir formata çevir (Örn: 03.12.2026)
         function tarihGuzellestir(tarihStr) {
             const [yil, ay, gun] = tarihStr.split('-');
             return `${gun}.${ay}.${yil}`;
         }
 
-        // Metni standart baş harf büyütme formatına sok
         function formatIsim(str) {
             return str.trim().toLocaleLowerCase('tr-TR').replace(/(?:^|\s)\S/g, a => a.toLocaleUpperCase('tr-TR'));
         }
 
-        // Form Gönderimi (Yeni Kayıt veya Mevcut Müşteri Güncelleme)
         document.getElementById('boyaForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const btn = document.getElementById('kaydetBtn');
@@ -231,7 +202,6 @@
             const tarih = document.getElementById('tarih').value;
 
             try {
-                // Aynı isim ve soyisimde müşteri var mı kontrol et
                 const mevcutMusteri = tumMusteriler.find(m => 
                     m.ad.toLocaleLowerCase('tr-TR') === ad.toLocaleLowerCase('tr-TR') && 
                     m.soyad.toLocaleLowerCase('tr-TR') === soyad.toLocaleLowerCase('tr-TR')
@@ -267,15 +237,14 @@
                 document.getElementById('tarih').value = bugunStr;
             } catch (error) {
                 console.error("Hata:", error);
-                showToast("Kayıt sırasında hata oluştu! Firebase Rules ayarını kontrol edin.", true);
+                showToast("Kayıt sırasında hata oluştu!", true);
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fa-solid fa-check"></i> Kaydet';
             }
         });
 
-        // Hızlı +1 Boya Ekleme (Bugünün tarihiyle)
-        window.hizliBoyaEkle = async (id, ad, soyad, mevcutSayi, mevcutTarih) => {
+        window.hizliBoyaEkle = async (id, ad, soyad, mevcutSayi) => {
             if (!confirm(`${ad} ${soyad} için bugünün tarihiyle (${tarihGuzellestir(bugunStr)}) +1 boya eklensin mi?`)) return;
             try {
                 const docRef = doc(db, "musteriler", id);
@@ -290,7 +259,6 @@
             }
         };
 
-        // Müşteri Silme
         window.musteriSil = async (id, ad, soyad) => {
             if (!confirm(`${ad} ${soyad} kaydını tamamen silmek istediğinize emin misiniz?`)) return;
             try {
@@ -301,7 +269,6 @@
             }
         };
 
-        // Veritabanını Gerçek Zamanlı Dinle
         const q = query(musterilerRef, orderBy("sonBoyaTarihi", "asc"));
         onSnapshot(q, (snapshot) => {
             tumMusteriler = [];
@@ -313,57 +280,61 @@
             console.error("Veri çekme hatası:", error);
             document.getElementById('musteriTablo').innerHTML = `
                 <tr><td colspan="5" class="text-center py-6 text-red-500 font-medium">
-                    Veritabanına bağlanılamadı. Lütfen Firestore Rules (Kurallar) izinlerini kontrol edin.
+                    Veritabanına bağlanılamadı. Lütfen Firestore Rules izinlerini kontrol edin.
                 </td></tr>`;
         });
 
-        // Arama kutusu dinleyicisi
         document.getElementById('aramaInput').addEventListener('input', ekraniGuncelle);
 
-        // Kartları ve Tabloyu Render Et
         function ekraniGuncelle() {
             const aramaMetni = document.getElementById('aramaInput').value.toLocaleLowerCase('tr-TR').trim();
-            
             const dolanlar = [];
-            const birHaftaKalanlar = [];
-            const ikiHaftaKalanlar = [];
 
             tumMusteriler.forEach(m => {
                 const gecenGun = gunFarkiHesapla(m.sonBoyaTarihi);
-                const kalanGun = 30 - gecenGun; // 1 ay = 30 gün baz alınmıştır
+                const kalanGun = 30 - gecenGun; // 1 ay = 30 gün
 
                 m.gecenGun = gecenGun;
                 m.kalanGun = kalanGun;
 
                 if (kalanGun <= 0) {
-                    // 30 gün ve üzeri geçmiş (1 ayı dolmuş)
                     dolanlar.push(m);
-                } else if (kalanGun >= 1 && kalanGun <= 7) {
-                    // 1 ay dolmasına 1-7 gün (1 hafta) kalmış
-                    birHaftaKalanlar.push(m);
-                } else if (kalanGun >= 8 && kalanGun <= 15) {
-                    // 1 ay dolmasına 8-15 gün (2 hafta) kalmış
-                    ikiHaftaKalanlar.push(m);
                 }
             });
 
-            // Sayaçları güncelle
-            document.getElementById('countDolan').textContent = dolanlar.length;
-            document.getElementById('count1Hafta').textContent = birHaftaKalanlar.length;
-            document.getElementById('count2Hafta').textContent = ikiHaftaKalanlar.length;
+            // 1 Ayı Dolanlar Sayacı ve Kartları
+            document.getElementById('countDolan').textContent = `${dolanlar.length} Kişi`;
+            const listDolanEl = document.getElementById('listDolan');
 
-            // Hatırlatma Kartlarını Doldur
-            kartDoldur('listDolan', dolanlar, 'red', (m) => 
-                m.kalanGun === 0 ? 'Bugün tam 1 ay doldu!' : `${Math.abs(m.kalanGun)} gün geçti (Toplam: ${m.boyaSayisi} kez)`
-            );
-            kartDoldur('list1Hafta', birHaftaKalanlar, 'amber', (m) => 
-                `1 aya ${m.kalanGun} gün kaldı • Son: ${tarihGuzellestir(m.sonBoyaTarihi)}`
-            );
-            kartDoldur('list2Hafta', ikiHaftaKalanlar, 'sky', (m) => 
-                `1 aya ${m.kalanGun} gün kaldı • Son: ${tarihGuzellestir(m.sonBoyaTarihi)}`
-            );
+            if (dolanlar.length === 0) {
+                listDolanEl.innerHTML = `
+                    <div class="col-span-full text-center py-6 text-slate-400 text-sm">
+                        <i class="fa-regular fa-face-smile text-2xl mb-2 block text-emerald-500"></i>
+                        Bugün itibarıyla 1 ayı dolan müşteri bulunmuyor.
+                    </div>`;
+            } else {
+                listDolanEl.innerHTML = dolanlar.map(m => {
+                    const durumMetni = m.kalanGun === 0 
+                        ? 'Bugün tam 1 ay doldu!' 
+                        : `1 ayı ${Math.abs(m.kalanGun)} gün geçti`;
 
-            // Ana Tabloyu Doldur
+                    return `
+                        <div class="p-4 rounded-xl bg-red-50/70 border border-red-200 flex justify-between items-center shadow-xs">
+                            <div>
+                                <div class="font-bold text-slate-900 text-base">${m.ad} ${m.soyad}</div>
+                                <div class="text-xs text-red-700 font-semibold mt-0.5">${durumMetni}</div>
+                                <div class="text-[11px] text-slate-500 mt-1">Son: ${tarihGuzellestir(m.sonBoyaTarihi)} • Toplam: ${m.boyaSayisi || 1} kez</div>
+                            </div>
+                            <button onclick="hizliBoyaEkle('${m.id}', '${m.ad}', '${m.soyad}', ${m.boyaSayisi || 1})"
+                                class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-xl text-xs font-semibold transition shadow-xs cursor-pointer shrink-0">
+                                +1 Boya Ekle
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Tüm Müşteriler Tablosu
             const filtreliMusteriler = tumMusteriler.filter(m => 
                 `${m.ad} ${m.soyad}`.toLocaleLowerCase('tr-TR').includes(aramaMetni)
             );
@@ -376,14 +347,12 @@
 
             tbody.innerHTML = filtreliMusteriler.map(m => {
                 let durumBadge = '';
-                if (m.kalanGun <= 0) {
+                if (m.kalanGun === 0) {
+                    durumBadge = `<span class="bg-red-100 text-red-700 px-2.5 py-1 rounded-full text-xs font-bold">Bugün 1 Ay Doldu!</span>`;
+                } else if (m.kalanGun < 0) {
                     durumBadge = `<span class="bg-red-100 text-red-700 px-2.5 py-1 rounded-full text-xs font-semibold">1 Ay Doldu (${Math.abs(m.kalanGun)} gün geçti)</span>`;
-                } else if (m.kalanGun <= 7) {
-                    durumBadge = `<span class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full text-xs font-semibold">${m.kalanGun} gün kaldı (1 Hafta)</span>`;
-                } else if (m.kalanGun <= 15) {
-                    durumBadge = `<span class="bg-sky-100 text-sky-800 px-2.5 py-1 rounded-full text-xs font-semibold">${m.kalanGun} gün kaldı (2 Hafta)</span>`;
                 } else {
-                    durumBadge = `<span class="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full text-xs font-medium">${m.kalanGun} gün kaldı</span>`;
+                    durumBadge = `<span class="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full text-xs font-medium">1 aya ${m.kalanGun} gün var</span>`;
                 }
 
                 return `
@@ -397,7 +366,7 @@
                             </span>
                         </td>
                         <td class="py-3.5 px-6 text-right space-x-2">
-                            <button onclick="hizliBoyaEkle('${m.id}', '${m.ad}', '${m.soyad}', ${m.boyaSayisi || 1}, '${m.sonBoyaTarihi}')" 
+                            <button onclick="hizliBoyaEkle('${m.id}', '${m.ad}', '${m.soyad}', ${m.boyaSayisi || 1})" 
                                 title="Bugün tekrar boya yaptı (+1 Ekle)"
                                 class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
                                 <i class="fa-solid fa-plus"></i> Boya Ekle
@@ -411,26 +380,6 @@
                     </tr>
                 `;
             }).join('');
-        }
-
-        function kartDoldur(elementId, liste, renk, altMetinFn) {
-            const container = document.getElementById(elementId);
-            if (liste.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Bu kategoride hatırlatma yok.</p>`;
-                return;
-            }
-            container.innerHTML = liste.map(m => `
-                <div class="p-3 rounded-xl bg-${renk}-50/60 border border-${renk}-100 flex justify-between items-center">
-                    <div>
-                        <div class="font-bold text-slate-800 text-sm">${m.ad} ${m.soyad}</div>
-                        <div class="text-xs text-${renk}-700 font-medium mt-0.5">${altMetinFn(m)}</div>
-                    </div>
-                    <button onclick="hizliBoyaEkle('${m.id}', '${m.ad}', '${m.soyad}', ${m.boyaSayisi || 1}, '${m.sonBoyaTarihi}')"
-                        class="bg-white hover:bg-${renk}-600 hover:text-white text-${renk}-700 border border-${renk}-200 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition shadow-xs cursor-pointer">
-                        +1 Boya
-                    </button>
-                </div>
-            `).join('');
         }
     </script>
 </body>
