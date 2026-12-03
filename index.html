@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuaför Boya Takip Sistemi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Üst Başlık -->
+    <header class="bg-gradient-to-r from-rose-600 to-pink-600 text-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-3 rounded-xl">
+                    <i class="fa-solid fa-paintbrush text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Boya & Müşteri Takip</h1>
+                    <p class="text-rose-100 text-xs sm:text-sm">1 Aylık Boya Döngüsü ve Hatırlatma Sistemi</p>
+                </div>
+            </div>
+            <div id="bugunTarih" class="bg-white/15 px-4 py-2 rounded-lg text-sm font-medium backdrop-blur-sm">
+                Yükleniyor...
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+
+        <!-- Hatırlatma Panelleri (1 Ay Dolanlar, 1 Hafta Kalanlar, 2 Hafta Kalanlar) -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- 1 Ayı Dolanlar / Geçenler -->
+            <div class="bg-white rounded-2xl shadow-sm border border-red-200 overflow-hidden">
+                <div class="bg-red-50 px-5 py-3.5 border-b border-red-100 flex justify-between items-center">
+                    <h2 class="font-bold text-red-700 flex items-center gap-2">
+                        <i class="fa-solid fa-bell animate-bounce"></i> 1 Ayı Dolanlar
+                    </h2>
+                    <span id="countDolan" class="bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">0</span>
+                </div>
+                <div id="listDolan" class="p-4 space-y-3 max-h-72 overflow-y-auto">
+                    <p class="text-sm text-slate-400 text-center py-4">Kayıt kontrol ediliyor...</p>
+                </div>
+            </div>
+
+            <!-- 1 Hafta Kalanlar (23 - 29. günler) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-amber-200 overflow-hidden">
+                <div class="bg-amber-50 px-5 py-3.5 border-b border-amber-100 flex justify-between items-center">
+                    <h2 class="font-bold text-amber-800 flex items-center gap-2">
+                        <i class="fa-solid fa-clock"></i> 1 Hafta Kalanlar
+                    </h2>
+                    <span id="count1Hafta" class="bg-amber-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">0</span>
+                </div>
+                <div id="list1Hafta" class="p-4 space-y-3 max-h-72 overflow-y-auto">
+                    <p class="text-sm text-slate-400 text-center py-4">Kayıt kontrol ediliyor...</p>
+                </div>
+            </div>
+
+            <!-- 2 Hafta Kalanlar (15 - 22. günler) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-sky-200 overflow-hidden">
+                <div class="bg-sky-50 px-5 py-3.5 border-b border-sky-100 flex justify-between items-center">
+                    <h2 class="font-bold text-sky-800 flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-check"></i> 2 Hafta Kalanlar
+                    </h2>
+                    <span id="count2Hafta" class="bg-sky-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">0</span>
+                </div>
+                <div id="list2Hafta" class="p-4 space-y-3 max-h-72 overflow-y-auto">
+                    <p class="text-sm text-slate-400 text-center py-4">Kayıt kontrol ediliyor...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Yeni Boya Kaydı Ekleme Formu -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <h2 class="text-lg font-bold text-slate-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-user-plus text-rose-600"></i> Boya İşlemi Kaydet
+            </h2>
+            <p class="text-xs text-slate-500 mb-5">Müşteri daha önce kayıtlıysa (aynı ad-soyad), sistem otomatik olarak boya sayısını +1 artırır ve son tarihini günceller.</p>
+            
+            <form id="boyaForm" class="grid grid-cols-1 sm:grid-cols-4 gap-4 items-end">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Müşteri Adı</label>
+                    <input type="text" id="ad" required placeholder="Örn: Ayşe" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Müşteri Soyadı</label>
+                    <input type="text" id="soyad" required placeholder="Örn: Yılmaz" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Boyaya Geldiği Tarih</label>
+                    <input type="date" id="tarih" required 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none transition">
+                </div>
+                <div>
+                    <button type="submit" id="kaydetBtn" 
+                        class="w-full bg-rose-600 hover:bg-rose-700 text-white font-semibold py-2.5 px-6 rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-check"></i> Kaydet
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Tüm Müşteriler Listesi -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-6 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-800">Tüm Müşteri Kayıtları</h2>
+                    <p class="text-xs text-slate-500">Müşterilerin toplam boya sayıları ve kalan süreleri</p>
+                </div>
+                <div class="relative w-full sm:w-64">
+                    <i class="fa-solid fa-search absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+                    <input type="text" id="aramaInput" placeholder="İsim veya soyisim ara..." 
+                        class="w-full pl-9 pr-4 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-rose-500 outline-none">
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-500 text-xs uppercase border-b border-slate-200">
+                            <th class="py-3.5 px-6 font-semibold">Müşteri Adı Soyadı</th>
+                            <th class="py-3.5 px-6 font-semibold">Son Boya Tarihi</th>
+                            <th class="py-3.5 px-6 font-semibold">1 Ay Dolmasına</th>
+                            <th class="py-3.5 px-6 font-semibold text-center">Toplam Boya</th>
+                            <th class="py-3.5 px-6 font-semibold text-right">Hızlı İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="musteriTablo" class="divide-y divide-slate-100 text-sm">
+                        <tr>
+                            <td colspan="5" class="text-center py-8 text-slate-400">Veriler yükleniyor...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bildirim Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 text-sm font-medium flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastMsg">İşlem başarılı</span>
+    </div>
+
+    <!-- Firebase SDK ve Uygulama Mantığı -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { 
+            getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, 
+            onSnapshot, query, orderBy, serverTimestamp 
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // Firebase Yapılandırması
+        const firebaseConfig = {
+            apiKey: "AIzaSyBVL3bvxIqoTU4IkUoMzJN_9ZDi7hRMHcE",
+            authDomain: "takip-d74bd.firebaseapp.com",
+            projectId: "takip-d74bd",
+            storageBucket: "takip-d74bd.firebasestorage.app",
+            messagingSenderId: "337420225933",
+            appId: "1:337420225933:web:fce873225820034297c1c4"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const musterilerRef = collection(db, "musteriler");
+
+        let tumMusteriler = [];
+
+        // Bugünün tarihini inputa varsayılan olarak ata ve başlıkta göster
+        const bugunInput = document.getElementById('tarih');
+        const bugunStr = new Date().toISOString().split('T')[0];
+        bugunInput.value = bugunStr;
+
+        const trTarihFormat = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' });
+        document.getElementById('bugunTarih').textContent = trTarihFormat.format(new Date());
+
+        // Bildirim gösterme fonksiyonu
+        function showToast(mesaj, hata = false) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.textContent = mesaj;
+            toast.querySelector('i').className = hata 
+                ? "fa-solid fa-circle-exclamation text-red-400" 
+                : "fa-solid fa-circle-check text-emerald-400";
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        // İki tarih arasındaki gün farkını hesapla (Bugün - Son Boya Tarihi)
+        function gunFarkiHesapla(sonBoyaTarihiStr) {
+            const bugun = new Date();
+            bugun.setHours(0, 0, 0, 0);
+            
+            const [yil, ay, gun] = sonBoyaTarihiStr.split('-').map(Number);
+            const boyaTarihi = new Date(yil, ay - 1, gun);
+            boyaTarihi.setHours(0, 0, 0, 0);
+
+            const farkMs = bugun - boyaTarihi;
+            return Math.floor(farkMs / (1000 * 60 * 60 * 24));
+        }
+
+        // Tarihi okunabilir formata çevir (Örn: 03.12.2026)
+        function tarihGuzellestir(tarihStr) {
+            const [yil, ay, gun] = tarihStr.split('-');
+            return `${gun}.${ay}.${yil}`;
+        }
+
+        // Metni standart baş harf büyütme formatına sok
+        function formatIsim(str) {
+            return str.trim().toLocaleLowerCase('tr-TR').replace(/(?:^|\s)\S/g, a => a.toLocaleUpperCase('tr-TR'));
+        }
+
+        // Form Gönderimi (Yeni Kayıt veya Mevcut Müşteri Güncelleme)
+        document.getElementById('boyaForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('kaydetBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Kaydediliyor...';
+
+            const ad = formatIsim(document.getElementById('ad').value);
+            const soyad = formatIsim(document.getElementById('soyad').value);
+            const tarih = document.getElementById('tarih').value;
+
+            try {
+                // Aynı isim ve soyisimde müşteri var mı kontrol et
+                const mevcutMusteri = tumMusteriler.find(m => 
+                    m.ad.toLocaleLowerCase('tr-TR') === ad.toLocaleLowerCase('tr-TR') && 
+                    m.soyad.toLocaleLowerCase('tr-TR') === soyad.toLocaleLowerCase('tr-TR')
+                );
+
+                if (mevcutMusteri) {
+                    const docRef = doc(db, "musteriler", mevcutMusteri.id);
+                    const yeniSayi = (mevcutMusteri.boyaSayisi || 1) + 1;
+                    const gecmis = mevcutMusteri.gecmisTarihler || [mevcutMusteri.sonBoyaTarihi];
+                    if (!gecmis.includes(tarih)) gecmis.push(tarih);
+
+                    await updateDoc(docRef, {
+                        sonBoyaTarihi: tarih,
+                        boyaSayisi: yeniSayi,
+                        gecmisTarihler: gecmis,
+                        guncellenmeTarihi: serverTimestamp()
+                    });
+                    showToast(`${ad} ${soyad} güncellendi! Toplam boya: ${yeniSayi}`);
+                } else {
+                    await addDoc(musterilerRef, {
+                        ad: ad,
+                        soyad: soyad,
+                        sonBoyaTarihi: tarih,
+                        boyaSayisi: 1,
+                        gecmisTarihler: [tarih],
+                        olusturulmaTarihi: serverTimestamp()
+                    });
+                    showToast(`${ad} ${soyad} sisteme eklendi!`);
+                }
+
+                document.getElementById('ad').value = '';
+                document.getElementById('soyad').value = '';
+                document.getElementById('tarih').value = bugunStr;
+            } catch (error) {
+                console.error("Hata:", error);
+                showToast("Kayıt sırasında hata oluştu! Firebase Rules ayarını kontrol edin.", true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Kaydet';
+            }
+        });
+
+        // Hızlı +1 Boya Ekleme (Bugünün tarihiyle)
+        window.hizliBoyaEkle = async (id, ad, soyad, mevcutSayi, mevcutTarih) => {
+            if (!confirm(`${ad} ${soyad} için bugünün tarihiyle (${tarihGuzellestir(bugunStr)}) +1 boya eklensin mi?`)) return;
+            try {
+                const docRef = doc(db, "musteriler", id);
+                await updateDoc(docRef, {
+                    sonBoyaTarihi: bugunStr,
+                    boyaSayisi: (mevcutSayi || 1) + 1,
+                    guncellenmeTarihi: serverTimestamp()
+                });
+                showToast(`${ad} ${soyad} için yeni boya işlendi!`);
+            } catch (err) {
+                showToast("Güncelleme hatası!", true);
+            }
+        };
+
+        // Müşteri Silme
+        window.musteriSil = async (id, ad, soyad) => {
+            if (!confirm(`${ad} ${soyad} kaydını tamamen silmek istediğinize emin misiniz?`)) return;
+            try {
+                await deleteDoc(doc(db, "musteriler", id));
+                showToast("Kayıt silindi.");
+            } catch (err) {
+                showToast("Silme işlemi başarısız!", true);
+            }
+        };
+
+        // Veritabanını Gerçek Zamanlı Dinle
+        const q = query(musterilerRef, orderBy("sonBoyaTarihi", "asc"));
+        onSnapshot(q, (snapshot) => {
+            tumMusteriler = [];
+            snapshot.forEach((doc) => {
+                tumMusteriler.push({ id: doc.id, ...doc.data() });
+            });
+            ekraniGuncelle();
+        }, (error) => {
+            console.error("Veri çekme hatası:", error);
+            document.getElementById('musteriTablo').innerHTML = `
+                <tr><td colspan="5" class="text-center py-6 text-red-500 font-medium">
+                    Veritabanına bağlanılamadı. Lütfen Firestore Rules (Kurallar) izinlerini kontrol edin.
+                </td></tr>`;
+        });
+
+        // Arama kutusu dinleyicisi
+        document.getElementById('aramaInput').addEventListener('input', ekraniGuncelle);
+
+        // Kartları ve Tabloyu Render Et
+        function ekraniGuncelle() {
+            const aramaMetni = document.getElementById('aramaInput').value.toLocaleLowerCase('tr-TR').trim();
+            
+            const dolanlar = [];
+            const birHaftaKalanlar = [];
+            const ikiHaftaKalanlar = [];
+
+            tumMusteriler.forEach(m => {
+                const gecenGun = gunFarkiHesapla(m.sonBoyaTarihi);
+                const kalanGun = 30 - gecenGun; // 1 ay = 30 gün baz alınmıştır
+
+                m.gecenGun = gecenGun;
+                m.kalanGun = kalanGun;
+
+                if (kalanGun <= 0) {
+                    // 30 gün ve üzeri geçmiş (1 ayı dolmuş)
+                    dolanlar.push(m);
+                } else if (kalanGun >= 1 && kalanGun <= 7) {
+                    // 1 ay dolmasına 1-7 gün (1 hafta) kalmış
+                    birHaftaKalanlar.push(m);
+                } else if (kalanGun >= 8 && kalanGun <= 15) {
+                    // 1 ay dolmasına 8-15 gün (2 hafta) kalmış
+                    ikiHaftaKalanlar.push(m);
+                }
+            });
+
+            // Sayaçları güncelle
+            document.getElementById('countDolan').textContent = dolanlar.length;
+            document.getElementById('count1Hafta').textContent = birHaftaKalanlar.length;
+            document.getElementById('count2Hafta').textContent = ikiHaftaKalanlar.length;
+
+            // Hatırlatma Kartlarını Doldur
+            kartDoldur('listDolan', dolanlar, 'red', (m) => 
+                m.kalanGun === 0 ? 'Bugün tam 1 ay doldu!' : `${Math.abs(m.kalanGun)} gün geçti (Toplam: ${m.boyaSayisi} kez)`
+            );
+            kartDoldur('list1Hafta', birHaftaKalanlar, 'amber', (m) => 
+                `1 aya ${m.kalanGun} gün kaldı • Son: ${tarihGuzellestir(m.sonBoyaTarihi)}`
+            );
+            kartDoldur('list2Hafta', ikiHaftaKalanlar, 'sky', (m) => 
+                `1 aya ${m.kalanGun} gün kaldı • Son: ${tarihGuzellestir(m.sonBoyaTarihi)}`
+            );
+
+            // Ana Tabloyu Doldur
+            const filtreliMusteriler = tumMusteriler.filter(m => 
+                `${m.ad} ${m.soyad}`.toLocaleLowerCase('tr-TR').includes(aramaMetni)
+            );
+
+            const tbody = document.getElementById('musteriTablo');
+            if (filtreliMusteriler.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-8 text-slate-400">Kayıtlı müşteri bulunamadı.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtreliMusteriler.map(m => {
+                let durumBadge = '';
+                if (m.kalanGun <= 0) {
+                    durumBadge = `<span class="bg-red-100 text-red-700 px-2.5 py-1 rounded-full text-xs font-semibold">1 Ay Doldu (${Math.abs(m.kalanGun)} gün geçti)</span>`;
+                } else if (m.kalanGun <= 7) {
+                    durumBadge = `<span class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full text-xs font-semibold">${m.kalanGun} gün kaldı (1 Hafta)</span>`;
+                } else if (m.kalanGun <= 15) {
+                    durumBadge = `<span class="bg-sky-100 text-sky-800 px-2.5 py-1 rounded-full text-xs font-semibold">${m.kalanGun} gün kaldı (2 Hafta)</span>`;
+                } else {
+                    durumBadge = `<span class="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full text-xs font-medium">${m.kalanGun} gün kaldı</span>`;
+                }
+
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3.5 px-6 font-semibold text-slate-800">${m.ad} ${m.soyad}</td>
+                        <td class="py-3.5 px-6 text-slate-600">${tarihGuzellestir(m.sonBoyaTarihi)}</td>
+                        <td class="py-3.5 px-6">${durumBadge}</td>
+                        <td class="py-3.5 px-6 text-center">
+                            <span class="inline-flex items-center justify-center bg-rose-100 text-rose-700 font-bold px-3 py-1 rounded-lg text-xs">
+                                ${m.boyaSayisi || 1} Kez
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-6 text-right space-x-2">
+                            <button onclick="hizliBoyaEkle('${m.id}', '${m.ad}', '${m.soyad}', ${m.boyaSayisi || 1}, '${m.sonBoyaTarihi}')" 
+                                title="Bugün tekrar boya yaptı (+1 Ekle)"
+                                class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+                                <i class="fa-solid fa-plus"></i> Boya Ekle
+                            </button>
+                            <button onclick="musteriSil('${m.id}', '${m.ad}', '${m.soyad}')" 
+                                title="Kaydı Sil"
+                                class="text-slate-400 hover:text-red-600 p-1.5 rounded-lg transition cursor-pointer">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function kartDoldur(elementId, liste, renk, altMetinFn) {
+            const container = document.getElementById(elementId);
+            if (liste.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Bu kategoride hatırlatma yok.</p>`;
+                return;
+            }
+            container.innerHTML = liste.map(m => `
+                <div class="p-3 rounded-xl bg-${renk}-50/60 border border-${renk}-100 flex justify-between items-center">
+                    <div>
+                        <div class="font-bold text-slate-800 text-sm">${m.ad} ${m.soyad}</div>
+                        <div class="text-xs text-${renk}-700 font-medium mt-0.5">${altMetinFn(m)}</div>
+                    </div>
+                    <button onclick="hizliBoyaEkle('${m.id}', '${m.ad}', '${m.soyad}', ${m.boyaSayisi || 1}, '${m.sonBoyaTarihi}')"
+                        class="bg-white hover:bg-${renk}-600 hover:text-white text-${renk}-700 border border-${renk}-200 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition shadow-xs cursor-pointer">
+                        +1 Boya
+                    </button>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
